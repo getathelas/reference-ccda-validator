@@ -16,7 +16,7 @@ permissions:
 jobs:
   prepare-matrix:
     name: Prepare Build Matrix
-    runs-on: ubuntu-latest
+    runs-on: athelas-rops-4c8g
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
@@ -61,7 +61,7 @@ jobs:
     name: Build ${{ matrix.service.name }}
     needs: prepare-matrix
     if: needs.prepare-matrix.outputs.matrix != '{"service":[]}'
-    runs-on: ubuntu-latest
+    runs-on: athelas-rops-4c8g
     environment: ${{ github.event.ref == 'refs/heads/master' && 'gcp-artifacts-rw' || 'gcp-artifacts-ro' }}
     strategy:
       fail-fast: false
